@@ -408,11 +408,19 @@ export default function BTECHNDPage() {
       {/* English Language */}
       <div className="container al4-section">
         <h2 className="al4-section-title">English Language Requirements</h2>
-        <p>For those whom English is not their first language, we recommend the following standards of proficiency in English language skills or an approved equivalent for this qualification:</p>
+        <p>All applicants must provide evidence of English language ability at B2 level of the Common European Framework Reference (CEFR). Applicants must provide a certificate from a recognised English language qualification that is benchmarked to the CEFR B2 or above. This may include:</p>
         <ul className="al4-bullets" style={{ marginTop: 12 }}>
-          <li>IELTs 5.5 (Reading and Writing each at 5.5)</li>
-          <li>Common European Framework of Reference (CEFR) B2</li>
-          <li>Pearson Test of English (PTE) Academic score of 51</li>
+          <li>IELTS (Academic or General Training) overall score 5.5 or above</li>
+          <li>Pearson PTE Academic: overall score 51 or above</li>
+          <li>TOEFL iBT: overall score 72 or above</li>
+          <li>Cambridge English Qualifications: B2 First (FCE) &ndash; Pass (Cambridge English Scale 160+)</li>
+          <li>LanguageCert International ESOL B2 Communicator (or higher).</li>
+        </ul>
+        <p style={{ marginTop: 16 }}>Other English language qualifications Trent Education Centre accepts:</p>
+        <ul className="al4-bullets" style={{ marginTop: 12 }}>
+          <li>BKSB English assessments</li>
+          <li>NCFE Functional Skills L2</li>
+          <li>Ascentis ESOL Level 1</li>
         </ul>
       </div>
 
