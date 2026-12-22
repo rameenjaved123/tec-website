@@ -11,18 +11,24 @@ const MONTHS = [
 
 /**
  * Build a list of "Month Year" strings covering every month from the
- * current month through `yearsAhead` years ahead (inclusive).
+ * current month through December of (current year + `extraYears`), inclusive.
  *
- * @param {number} yearsAhead  How many years forward to include (default 4).
- * @returns {string[]}         e.g. ['December 2026', 'January 2027', ...]
+ * With the default (extraYears = 1) the list runs from the current month
+ * up to and including December of next year — e.g. in Dec 2026 it returns
+ * ['December 2026', 'January 2027', ... 'December 2027'].
+ *
+ * @param {number} extraYears  Full calendar years ahead to include (default 1).
+ * @returns {string[]}
  */
-export function buildStartMonths(yearsAhead = 4) {
+export function buildStartMonths(extraYears = 1) {
   const now = new Date();
-  let year = now.getFullYear();
-  let month = now.getMonth(); // 0-indexed, starts from the current month
-  const count = yearsAhead * 12;
+  const startYear = now.getFullYear();
+  const startMonth = now.getMonth(); // 0-indexed, starts from the current month
+  const endYear = startYear + extraYears; // include through December of this year
   const out = [];
-  for (let i = 0; i < count; i++) {
+  let year = startYear;
+  let month = startMonth;
+  while (year < endYear || (year === endYear && month <= 11)) {
     out.push(`${MONTHS[month]} ${year}`);
     month += 1;
     if (month > 11) { month = 0; year += 1; }

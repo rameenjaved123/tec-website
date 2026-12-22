@@ -171,9 +171,10 @@ notifyEmail `admissions@trenteducation.ac.uk`. Uses the standard
 ## Course start-date dropdown — dynamic month/year (src/utils/startDates.js)
 The "When would you like to start study?" / "When would you like to start?" intake
 dropdowns were hardcoded to fixed years (Application: 2026 only; International: 2025–2026),
-so they went stale and showed past months. New shared helper `buildStartMonths(yearsAhead=4)`
-generates a **"Month Year"** list from the **current month forward** (default 4 years), so the
-dropdown auto-updates and never goes stale.
+so they went stale and showed past months. New shared helper `buildStartMonths(extraYears=1)`
+generates a **"Month Year"** list from the **current month** through **December of next year**
+(e.g. Dec 2026 → Dec 2027), so the dropdown auto-updates and never goes stale. Bump `extraYears`
+to extend the horizon.
 - `src/pages/forms/ApplicationFormPage.jsx` — `START_DATES = buildStartMonths()`
 - `src/pages/forms/InternationalApplicationFormPage.jsx` — `START_MONTHS = buildStartMonths()`
 Both remain single combined "Month Year" `<select>` controls, so the stored value format
