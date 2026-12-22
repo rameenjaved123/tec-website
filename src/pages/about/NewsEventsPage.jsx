@@ -377,6 +377,76 @@ const news = [
   },
 ];
 
+/* ─── Live Instagram feed (Behold.so) ───────────────────────────────
+   Create a free JSON feed at https://behold.so (connect TEC's Instagram),
+   then either set VITE_BEHOLD_FEED_URL in the environment (Amplify + local),
+   or paste the feed URL into BEHOLD_FEED_URL below.
+   While it is blank, the curated list above is shown unchanged (safe fallback).
+   When set, new Instagram posts are fetched and prepended to the grid
+   automatically, in the same card format — no manual updates needed.        */
+const BEHOLD_FEED_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_BEHOLD_FEED_URL) || '';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// Normalise an Instagram permalink to its /p|reel|tv/<code> key (ignores query strings)
+function permalinkKey(url) {
+  if (!url) return '';
+  const m = String(url).match(/instagram\.com\/(p|reel|tv)\/([^/?#]+)/i);
+  return m ? `${m[1].toLowerCase()}/${m[2]}` : String(url).split('?')[0].replace(/\/$/, '').toLowerCase();
+}
+
+// Short card title from an Instagram caption (first meaningful line, trimmed)
+function titleFromCaption(caption) {
+  if (!caption) return 'Trent Education Centre';
+  const firstLine = caption.split('\n').map(s => s.trim()).find(Boolean) || caption.trim();
+  const clean = /^#/.test(firstLine) ? caption.replace(/\s+/g, ' ').trim() : firstLine;
+  return clean.length > 80 ? `${clean.slice(0, 77).trimEnd()}…` : clean;
+}
+
+// Map one Behold post → our existing card-item shape
+function mapBeholdPost(p) {
+  const permalink = p.permalink || p.url || '';
+  const type = String(p.mediaType || p.media_type || '').toUpperCase();
+  const caption = p.caption || '';
+  const ts = p.timestamp ? new Date(p.timestamp) : null;
+  const children = p.children || p.albumMedia || [];
+
+  let media;
+  if (type === 'CAROUSEL_ALBUM' && children.length) {
+    media = {
+      type: 'carousel',
+      images: children.map(c => {
+        const ct = String(c.mediaType || c.media_type || '').toUpperCase();
+        return ct === 'VIDEO'
+          ? (c.thumbnailUrl || c.thumbnail_url || c.mediaUrl || c.media_url)
+          : (c.mediaUrl || c.media_url || c.thumbnailUrl || c.thumbnail_url);
+      }).filter(Boolean),
+    };
+  } else if (type === 'VIDEO') {
+    media = { type: 'video', src: p.mediaUrl || p.media_url, poster: p.thumbnailUrl || p.thumbnail_url };
+  } else {
+    media = { type: 'image', src: p.mediaUrl || p.media_url || p.thumbnailUrl || p.thumbnail_url };
+  }
+
+  return {
+    day: ts ? String(ts.getDate()).padStart(2, '0') : '',
+    month: ts ? MONTHS[ts.getMonth()] : '',
+    year: ts ? String(ts.getFullYear()) : '',
+    title: titleFromCaption(caption),
+    desc: caption,
+    location: '',          // Instagram's basic feed carries no location
+    media,
+    instaLink: permalink,
+  };
+}
+
+// Behold returns an array or an object with a posts/media/data array
+function extractPosts(data) {
+  if (Array.isArray(data)) return data;
+  return (data && (data.posts || data.media || data.data)) || [];
+}
+
 /* ─── Instagram SVG icon ────────────────────────────────────────── */
 function IgIcon() {
   return (
@@ -390,6 +460,26 @@ function IgIcon() {
 
 /* ─── page ──────────────────────────────────────────────────────── */
 export default function NewsEventsPage() {
+  // Start with the curated list (full history + safe fallback).
+  const [items, setItems] = useState(news);
+
+  // Pull the live Instagram feed and merge any NEW posts in at the top,
+  // keeping the curated history below. No feed configured → stays as-is.
+  useEffect(() => {
+    if (!BEHOLD_FEED_URL) return;
+    let cancelled = false;
+    fetch(BEHOLD_FEED_URL)
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(data => {
+        const live = extractPosts(data).map(mapBeholdPost).filter(p => p && p.media);
+        const curatedKeys = new Set(news.map(n => permalinkKey(n.instaLink)).filter(Boolean));
+        const fresh = live.filter(p => p.instaLink && !curatedKeys.has(permalinkKey(p.instaLink)));
+        if (!cancelled && fresh.length) setItems([...fresh, ...news]);
+      })
+      .catch(() => { /* keep the curated fallback on any error */ });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
     <div className="inner-page page-enter">
       <PageHero
@@ -414,7 +504,7 @@ export default function NewsEventsPage() {
           gap: '20px',
           alignItems: 'start',
         }}>
-          {news.map((item, i) => (
+          {items.map((item, i) => (
             <article key={i} style={{
               background: '#fff',
               borderRadius: '14px',
@@ -492,12 +582,14 @@ export default function NewsEventsPage() {
                   }}>
                     {item.day} {item.month} {item.year}
                   </span>
-                  <span style={{
-                    background: 'var(--tec-gray)', color: 'var(--tec-text-light)',
-                    fontSize: '0.65rem', fontWeight: 600, padding: '3px 10px', borderRadius: '20px',
-                  }}>
-                    📍 {item.location}
-                  </span>
+                  {item.location && (
+                    <span style={{
+                      background: 'var(--tec-gray)', color: 'var(--tec-text-light)',
+                      fontSize: '0.65rem', fontWeight: 600, padding: '3px 10px', borderRadius: '20px',
+                    }}>
+                      📍 {item.location}
+                    </span>
+                  )}
                 </div>
 
                 {/* Title */}

@@ -182,6 +182,24 @@ Both remain single combined "Month Year" `<select>` controls, so the stored valu
 Note: the Enrolment form's **Planned Start/End Date** fields are free-text specific-date fields
 (e.g. "25 Feb 2026"), a different concept, and were intentionally left as-is.
 
+## News & Events — live Instagram feed (src/pages/about/NewsEventsPage.jsx)
+The page shows a grid of cards built from a hardcoded `news` array (curated history +
+internal article links). It now **also pulls TEC's live Instagram feed** and prepends any
+**new** posts at the top, in the same card format, so the page updates automatically as TEC posts.
+- Feed source: **Behold.so** JSON feed (free). Instagram cannot be scraped directly, so a feed/API
+  is required; Behold is client-side (CORS-friendly) so no backend is needed.
+- Set the feed URL via env var **`VITE_BEHOLD_FEED_URL`** (Amplify console + local `.env`), e.g.
+  `VITE_BEHOLD_FEED_URL=https://feeds.behold.so/<FEED_ID>`. While blank, the curated `news` array
+  is shown unchanged (safe fallback). Can also be pasted into `BEHOLD_FEED_URL` in the file.
+- Logic: fetch feed → `mapBeholdPost()` normalises each post to the card shape
+  (IMAGE/VIDEO/CAROUSEL_ALBUM → image/video/carousel; caption → title+desc; timestamp → date;
+  permalink → "View post" badge). Posts already present in the curated `news` array (matched by
+  `permalinkKey()` on the Instagram permalink) are skipped to avoid duplicates; the rest are merged
+  on top. Any fetch error keeps the curated fallback. Location badge is now conditional (live posts
+  have no location).
+- Behold setup: create a free account at behold.so, connect TEC's Instagram (Business/Creator
+  account linked to the TEC Facebook Page), create a JSON feed, copy its feed URL into the env var.
+
 ## CPD Qualifications — Approved CPD Provider (CPDP1048)
 TEC is an Approved CPD Provider with CPD Qualifications™ (Provider No. **CPDP1048**).
 Added per the provider's logo-use guide, which requires the mark to appear on an
