@@ -59,6 +59,7 @@ const accreditations = [
   { src: '/assets/badges/british-council-badge.png', name: 'British Council' },
   { src: '/assets/badges/dwp.jpg', name: 'DWP Approved Provider' },
   { src: '/assets/badges/armed-forces.jpg', name: 'Armed Forces Covenant Bronze' },
+  { src: '/assets/badges/cpd-qualifications-badge.png', name: 'CPD Qualifications — Approved Provider (CPDP1048)' },
 ];
 
 const approvedSupplier = [

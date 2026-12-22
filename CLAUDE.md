@@ -182,6 +182,22 @@ Both remain single combined "Month Year" `<select>` controls, so the stored valu
 Note: the Enrolment form's **Planned Start/End Date** fields are free-text specific-date fields
 (e.g. "25 Feb 2026"), a different concept, and were intentionally left as-is.
 
+## CPD Qualifications — Approved CPD Provider (CPDP1048)
+TEC is an Approved CPD Provider with CPD Qualifications™ (Provider No. **CPDP1048**).
+Added per the provider's logo-use guide, which requires the mark to appear on an
+**About/Accreditation page only** (NOT global header/footer or course/activity pages), with the
+provider number shown and a link to the official directory profile.
+- Logo assets: `public/assets/badges/cpd-qualifications.png` (original wide, navy on white) and
+  `public/assets/badges/cpd-qualifications-badge.png` (square-padded version for the cover-fit grid
+  cards — the wide original gets cropped by `.ap-img-card-img { object-fit: cover }`).
+- `src/pages/approvals/AccreditationsPage.jsx` — full detail card (compliant wording, provider
+  number, scope note that individual courses need separate CPD accreditation) linking to
+  `https://www.cpdqualifications.com/providers/trent-education-centre`.
+- `src/pages/approvals/ApprovalsPage.jsx` — CPD badge added to the Accreditations grid
+  (uses the square `-badge.png`).
+Compliance note: do NOT add this mark to the global footer/navbar or to individual course pages —
+only individual activities that gain separate CPD accreditation may carry it, with their own artwork.
+
 ## Careers page (src/pages/about/CareersPage.jsx)
 - **Office Admin Manager** reactivated: moved from Previous Vacancies → **Current Vacancies**
   (status `open`, applyLink `/job-application?job=Office%20Admin%20Manager`), positioned in the

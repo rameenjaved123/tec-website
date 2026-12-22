@@ -13,6 +13,16 @@ const items = [
     link: 'https://www.asic.org.uk/directory/uk-directory/trent-education-centre-limited',
   },
   {
+    name: 'CPD Qualifications™ — Approved CPD Provider (CPDP1048)',
+    logo: '/assets/badges/cpd-qualifications.png',
+    desc: [
+      'Trent Education Centre is an Approved CPD Provider with CPD Qualifications™ (Provider No. CPDP1048).',
+      'CPD Qualifications is an independent Continuing Professional Development (CPD) accreditation body. Provider approval confirms that Trent Education Centre meets the standards expected of a professional learning and development provider.',
+      'Provider approval applies to the organisation. Individual courses and professional training programmes are submitted for separate CPD accreditation, subject to independent assessment.',
+    ],
+    link: 'https://www.cpdqualifications.com/providers/trent-education-centre',
+  },
+  {
     name: 'FSF DPS 2 – Department of Work and Pensions',
     logo: '/assets/badges/dwp-lg.png',
     desc: 'The Department for Work and Pensions (DWP) is a UK government department responsible for welfare and pension policy. It oversees a wide range of services, including social security benefits, pensions, disability support, and employment services. The DWP works to provide financial support to individuals, promote employment opportunities, and ensure the well-being of vulnerable groups within society.',
