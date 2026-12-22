@@ -168,6 +168,19 @@ notifyEmail `admissions@trenteducation.ac.uk`. Uses the standard
 - Submission is explicitly an **enquiry** — the form copy and success screen both state booking is
   not confirmed until TEC confirms in writing.
 
+## Course start-date dropdown — dynamic month/year (src/utils/startDates.js)
+The "When would you like to start study?" / "When would you like to start?" intake
+dropdowns were hardcoded to fixed years (Application: 2026 only; International: 2025–2026),
+so they went stale and showed past months. New shared helper `buildStartMonths(yearsAhead=4)`
+generates a **"Month Year"** list from the **current month forward** (default 4 years), so the
+dropdown auto-updates and never goes stale.
+- `src/pages/forms/ApplicationFormPage.jsx` — `START_DATES = buildStartMonths()`
+- `src/pages/forms/InternationalApplicationFormPage.jsx` — `START_MONTHS = buildStartMonths()`
+Both remain single combined "Month Year" `<select>` controls, so the stored value format
+(e.g. `"December 2026"`) and backend columnMap are unchanged.
+Note: the Enrolment form's **Planned Start/End Date** fields are free-text specific-date fields
+(e.g. "25 Feb 2026"), a different concept, and were intentionally left as-is.
+
 ## Careers page (src/pages/about/CareersPage.jsx)
 - **Office Admin Manager** reactivated: moved from Previous Vacancies → **Current Vacancies**
   (status `open`, applyLink `/job-application?job=Office%20Admin%20Manager`), positioned in the

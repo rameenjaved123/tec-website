@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import '../InnerPage.css';
 import './NewStarterFormPage.css';
 import { saveSubmission, saveSubmissionToDB, exportToSheets, sendEmailNotification, sendConfirmationEmail } from '../../config/forms';
+import { buildStartMonths } from '../../utils/startDates';
 
 // ── Static option lists ────────────────────────────────────────
 const TITLES = ['Mr.', 'Mrs.', 'Miss', 'Ms.', 'Dr.', 'Prof.', 'Rev.'];
@@ -91,12 +92,8 @@ const COUNTRIES = [
   'United States','Yemen','Zimbabwe',
 ];
 
-const START_MONTHS = [
-  'January 2025','February 2025','March 2025','April 2025','May 2025','June 2025',
-  'July 2025','August 2025','September 2025','October 2025','November 2025','December 2025',
-  'January 2026','February 2026','March 2026','April 2026','May 2026','June 2026',
-  'July 2026','August 2026','September 2026','October 2026','November 2026','December 2026',
-];
+// Every month from the current month forward (auto-updates, never goes stale)
+const START_MONTHS = buildStartMonths();
 
 const INITIAL = {
   // Personal
