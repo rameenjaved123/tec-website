@@ -124,14 +124,18 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState('english');
 
   // During the festive window, prepend an animated Christmas banner as the first slide.
-  const slides = holidayActive() ? [{ festive: true }, ...heroSlides] : heroSlides;
+  const festiveActive = holidayActive();
+  const slides = festiveActive ? [{ festive: true }, ...heroSlides] : heroSlides;
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    // The festive slide lingers longer than the regular image slides.
+    const isFestiveSlide = festiveActive && slide === 0;
+    const delay = isFestiveSlide ? 9000 : 5000;
+    const timer = setTimeout(() => {
       setSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [slide, slides.length, festiveActive]);
 
   const navigate = useNavigate();
   const prev = () => setSlide((s) => (s - 1 + slides.length) % slides.length);
