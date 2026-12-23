@@ -226,6 +226,12 @@ Greetings notice. TEC green→gold gradient with gold hairline border.
   (`tec_announcement_festive_2026`) so returning visitors aren't re-shown.
 - Navbar is `position: sticky; top: 0`, so the bar sits in normal flow and scrolls away while the
   navbar sticks — standard announcement-bar behaviour.
+- **Style**: gold bar (distinct from the dark-green navbar below), dark-green text, with a gold
+  "Festive Closure" pill chip. The message is an **auto-scrolling marquee** (CSS `@keyframes
+  tec-marquee`, track duplicated for a seamless loop; edge fade via mask). Pauses on hover,
+  disabled under `prefers-reduced-motion` (centres a single copy), and a visually-hidden
+  `.announcement-bar__sr` span carries the text for screen readers (the marquee copies are
+  `aria-hidden`).
 - **To reuse next year / change the message**: edit `SHOW_FROM`, `SHOW_UNTIL`, the message text,
   and **bump the version in `STORAGE_KEY`** (e.g. `...festive_2027`) so the new notice re-appears
   for everyone who dismissed the old one.
