@@ -16,25 +16,6 @@ const SHOW_FROM = new Date('2026-12-23T00:00:00');
 const SHOW_UNTIL = new Date('2027-01-04T23:59:59');
 const STORAGE_KEY = 'tec_announcement_festive_2026';
 
-function Sprig() {
-  // Elegant gold holly/berry sprig, mirrored on each side.
-  return (
-    <svg className="announcement-bar__sprig" viewBox="0 0 80 40" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-        <path d="M6 20h40" />
-        <path d="M14 20c4-6 9-8 13-8M14 20c4 6 9 8 13 8" />
-        <path d="M26 20c4-5 9-6 12-6M26 20c4 5 9 6 12 6" />
-        <path d="M38 20c3-4 7-5 10-5M38 20c3 4 7 5 10 5" />
-      </g>
-      <g fill="currentColor">
-        <circle cx="52" cy="16" r="2.4" />
-        <circle cx="57" cy="21" r="2.4" />
-        <circle cx="52" cy="25" r="2.4" />
-      </g>
-    </svg>
-  );
-}
-
 export default function AnnouncementBar() {
   const [visible, setVisible] = useState(false);
 
@@ -55,23 +36,22 @@ export default function AnnouncementBar() {
 
   return (
     <div className="announcement-bar" role="region" aria-label="Site announcement">
-      <Sprig />
       <div className="announcement-bar__inner">
-        <span className="announcement-bar__greeting">Season&rsquo;s Greetings</span>
-        <span className="announcement-bar__divider" aria-hidden="true" />
+        <span className="announcement-bar__tag">Festive Closure</span>
         <p className="announcement-bar__text">
-          Our offices close at <strong>5&nbsp;pm on Wed 23&nbsp;December 2026</strong> and reopen at
-          <strong> 9&nbsp;am on 4&nbsp;January 2027</strong>. Wishing you a peaceful festive break.
+          Our offices close at <strong>5&nbsp;pm, Wed 23&nbsp;December 2026</strong> and reopen at{' '}
+          <strong>9&nbsp;am, Mon 4&nbsp;January 2027</strong>. Wishing you a restful break and a happy New Year.
         </p>
       </div>
-      <Sprig />
       <button
         type="button"
         className="announcement-bar__close"
         onClick={dismiss}
         aria-label="Dismiss announcement"
       >
-        ×
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
     </div>
   );
