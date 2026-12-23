@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/home/HomePage';
@@ -86,6 +87,7 @@ function ScrollToTop() {
 function AppLayout() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <AnnouncementBar />
       <Navbar />
       <main style={{ flex: 1 }}>
         <ScrollToTop />

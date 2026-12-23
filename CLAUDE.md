@@ -216,6 +216,20 @@ provider number shown and a link to the official directory profile.
 Compliance note: do NOT add this mark to the global footer/navbar or to individual course pages —
 only individual activities that gain separate CPD accreditation may carry it, with their own artwork.
 
+## Site-wide announcement bar (src/components/AnnouncementBar.jsx)
+Slim, dismissible, **date-gated** strip rendered above the navbar on every page (mounted in
+`AppLayout` in `src/App.jsx`, before `<Navbar />`). Used for the festive closure / Season's
+Greetings notice. TEC green→gold gradient with gold hairline border.
+- **Date gate**: shows only between `SHOW_FROM` and `SHOW_UNTIL` (currently 23 Dec 2026 → 4 Jan
+  2027), then hides itself automatically — no manual removal needed.
+- **Dismissible**: once closed, remembered in `localStorage` under `STORAGE_KEY`
+  (`tec_announcement_festive_2026`) so returning visitors aren't re-shown.
+- Navbar is `position: sticky; top: 0`, so the bar sits in normal flow and scrolls away while the
+  navbar sticks — standard announcement-bar behaviour.
+- **To reuse next year / change the message**: edit `SHOW_FROM`, `SHOW_UNTIL`, the message text,
+  and **bump the version in `STORAGE_KEY`** (e.g. `...festive_2027`) so the new notice re-appears
+  for everyone who dismissed the old one.
+
 ## Careers page (src/pages/about/CareersPage.jsx)
 - **Office Admin Manager** reactivated: moved from Previous Vacancies → **Current Vacancies**
   (status `open`, applyLink `/job-application?job=Office%20Admin%20Manager`), positioned in the
