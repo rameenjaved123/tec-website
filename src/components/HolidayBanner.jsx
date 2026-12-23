@@ -10,18 +10,26 @@ import './HolidayBanner.css';
 const SHOW_FROM = new Date('2026-12-23T00:00:00');
 const SHOW_UNTIL = new Date('2027-01-04T23:59:59');
 
-export default function HolidayBanner() {
-  const [visible, setVisible] = useState(false);
+export const holidayActive = () => {
+  const now = new Date();
+  return now >= SHOW_FROM && now <= SHOW_UNTIL;
+};
+
+export default function HolidayBanner({ variant = 'section', gated = true }) {
+  const [visible, setVisible] = useState(!gated);
 
   useEffect(() => {
-    const now = new Date();
-    if (now >= SHOW_FROM && now <= SHOW_UNTIL) setVisible(true);
-  }, []);
+    if (!gated) return;
+    if (holidayActive()) setVisible(true);
+  }, [gated]);
 
   if (!visible) return null;
 
   return (
-    <section className="holiday-banner" aria-label="Season's Greetings from Trent Education Centre">
+    <section
+      className={`holiday-banner ${variant === 'hero' ? 'holiday-banner--hero' : ''}`}
+      aria-label="Season's Greetings from Trent Education Centre"
+    >
       {/* Falling snow */}
       <div className="hb-snow" aria-hidden="true">
         {Array.from({ length: 26 }).map((_, i) => (

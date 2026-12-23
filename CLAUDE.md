@@ -237,10 +237,16 @@ Greetings notice. TEC green→gold gradient with gold hairline border.
   for everyone who dismissed the old one.
 
 ## Festive home-page banner (src/components/HolidayBanner.jsx)
-A decorative Christmas banner rendered in the home-page main section, between the
-Access & Participation announcement strip and the About Intro (`HolidayBanner` imported and placed
-in `src/pages/home/HomePage.jsx`). **Date-gated** to the same festive window as the top
-`AnnouncementBar` (23 Dec 2026 → 4 Jan 2027) — returns `null` outside it.
+A decorative Christmas banner that appears as the **first slide of the home-page hero carousel**
+during the festive window (`HolidayBanner` imported in `src/pages/home/HomePage.jsx`). The hero
+`slides` array is built dynamically: `holidayActive() ? [{ festive: true }, ...heroSlides] :
+heroSlides`, so the festive slide is prepended only in-window and the carousel returns to its normal
+6 slides afterward (dots/timer/prev/next all use `slides.length`). The festive slide renders
+`<HolidayBanner variant="hero" gated={false} />` inside a `hero-slide hero-slide--festive` wrapper;
+`variant="hero"` (`.holiday-banner--hero`) makes it fill the carousel frame with no outer borders.
+`holidayActive()` is an exported helper sharing the same window as the top `AnnouncementBar`
+(23 Dec 2026 → 4 Jan 2027). `HolidayBanner` also still works standalone (`variant="section"`,
+`gated` default true, returns `null` outside the window) if we ever want it as its own section.
 - Deep-green radial gradient with gold top/bottom borders; glowing twinkling gold **star**,
   "Trent Education Centre" eyebrow, gold-gradient **"Season's Greetings"** (Cormorant Garamond),
   closure dates (bold), and an italic good-wishes line.

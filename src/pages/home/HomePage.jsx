@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MapPin, Target, Eye, ArrowRight, CheckCircle, Play, ClipboardList, Users, BookOpen, Building2, Heart } from 'lucide-react';
-import HolidayBanner from '../../components/HolidayBanner';
+import HolidayBanner, { holidayActive } from '../../components/HolidayBanner';
 import './HomePage.css';
 
 const heroSlides = [
@@ -123,23 +123,31 @@ export default function HomePage() {
   const [slide, setSlide] = useState(0);
   const [activeCategory, setActiveCategory] = useState('english');
 
+  // During the festive window, prepend an animated Christmas banner as the first slide.
+  const slides = holidayActive() ? [{ festive: true }, ...heroSlides] : heroSlides;
+
   useEffect(() => {
     const timer = setInterval(() => {
-      setSlide((prev) => (prev + 1) % heroSlides.length);
+      setSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   const navigate = useNavigate();
-  const prev = () => setSlide((s) => (s - 1 + heroSlides.length) % heroSlides.length);
-  const next = () => setSlide((s) => (s + 1) % heroSlides.length);
+  const prev = () => setSlide((s) => (s - 1 + slides.length) % slides.length);
+  const next = () => setSlide((s) => (s + 1) % slides.length);
 
   return (
     <div className="home page-enter">
       {/* ── Hero Slider ── */}
       <section className="hero">
-        {heroSlides.map((s, i) =>
-          s.britishCouncil ? (
+        {slides.map((s, i) =>
+          s.festive ? (
+            /* ── Festive Christmas Banner Slide (animated) ── */
+            <div key={i} className={`hero-slide hero-slide--festive ${i === slide ? 'active' : ''}`}>
+              <HolidayBanner variant="hero" gated={false} />
+            </div>
+          ) : s.britishCouncil ? (
             /* ── British Council Accreditation Slide ── */
             <div key={i} className={`hero-slide hero-slide--bc ${i === slide ? 'active' : ''}`}>
               <div className="bc-left">
@@ -197,7 +205,7 @@ export default function HomePage() {
         <button className="hero-btn prev" onClick={prev}><ChevronLeft size={28} /></button>
         <button className="hero-btn next" onClick={next}><ChevronRight size={28} /></button>
         <div className="hero-dots">
-          {heroSlides.map((_, i) => (
+          {slides.map((_, i) => (
             <button
               key={i}
               className={`dot ${i === slide ? 'active' : ''}`}
@@ -220,9 +228,6 @@ export default function HomePage() {
           </a>
         </p>
       </div>
-
-      {/* ── Festive Christmas Banner (date-gated) ── */}
-      <HolidayBanner />
 
       {/* ── About Intro ── */}
       <section className="about-intro">
