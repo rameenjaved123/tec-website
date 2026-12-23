@@ -236,6 +236,19 @@ Greetings notice. TEC green→gold gradient with gold hairline border.
   and **bump the version in `STORAGE_KEY`** (e.g. `...festive_2027`) so the new notice re-appears
   for everyone who dismissed the old one.
 
+## Festive home-page banner (src/components/HolidayBanner.jsx)
+A decorative Christmas banner rendered in the home-page main section, between the
+Access & Participation announcement strip and the About Intro (`HolidayBanner` imported and placed
+in `src/pages/home/HomePage.jsx`). **Date-gated** to the same festive window as the top
+`AnnouncementBar` (23 Dec 2026 → 4 Jan 2027) — returns `null` outside it.
+- Deep-green radial gradient with gold top/bottom borders; glowing twinkling gold **star**,
+  "Trent Education Centre" eyebrow, gold-gradient **"Season's Greetings"** (Cormorant Garamond),
+  closure dates (bold), and an italic good-wishes line.
+- Decorative gold **holly/berry pine sprigs** in all four corners (SVG, mirrored per corner) and a
+  **falling-snow** layer (26 CSS-animated `❆` flakes with varied size/speed/delay).
+- Honors `prefers-reduced-motion` (snow + star animation disabled). To reuse next year, update
+  `SHOW_FROM` / `SHOW_UNTIL` and the text.
+
 ## Careers page (src/pages/about/CareersPage.jsx)
 - **Office Admin Manager** reactivated: moved from Previous Vacancies → **Current Vacancies**
   (status `open`, applyLink `/job-application?job=Office%20Admin%20Manager`), positioned in the

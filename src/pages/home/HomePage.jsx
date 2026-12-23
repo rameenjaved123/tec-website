@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MapPin, Target, Eye, ArrowRight, CheckCircle, Play, ClipboardList, Users, BookOpen, Building2, Heart } from 'lucide-react';
+import HolidayBanner from '../../components/HolidayBanner';
 import './HomePage.css';
 
 const heroSlides = [
@@ -219,6 +220,9 @@ export default function HomePage() {
           </a>
         </p>
       </div>
+
+      {/* ── Festive Christmas Banner (date-gated) ── */}
+      <HolidayBanner />
 
       {/* ── About Intro ── */}
       <section className="about-intro">
